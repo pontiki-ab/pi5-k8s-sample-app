@@ -90,6 +90,8 @@ func run(cfg managerConfig, logger *zap.Logger) error {
 
 	router := chi.NewRouter()
 	router.Use(httpserver.Middleware(logger)...)
+	router.NotFound(httpserver.NotFound)
+	router.MethodNotAllowed(httpserver.MethodNotAllowed)
 	api.HandlerFromMux(handler.NewServer(st, auditStore, logger), router)
 
 	srv := httpserver.New(httpserver.Options{
