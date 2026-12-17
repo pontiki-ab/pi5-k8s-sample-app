@@ -31,6 +31,8 @@ instances and all three RabbitMQ exchange types. offgrid runs one image as three
 - **Spec-driven server.** [`oapi-codegen`](https://github.com/oapi-codegen/oapi-codegen) generates the chi
   server interface from [`api/openapi.yaml`](api/openapi.yaml). Run `make generate` after a spec change. Never
   edit `api/server.gen.go` by hand.
+- **Errors.** A handler answers with gokit `httpserver.WriteJSON` and `WriteError`. A failed store call is a 500
+  `application/problem+json` with no detail, and the log line holds the cause.
 - **Postgres** through gokit `pgstore`, which wraps `pgx` and the `database/sql` adapter. At startup the manager
   applies [`data/migrations`](data/migrations) under a Postgres advisory lock, so two replicas never migrate at
   once. The lock holds one connection while the migration uses another, so the pool needs 2 or more.

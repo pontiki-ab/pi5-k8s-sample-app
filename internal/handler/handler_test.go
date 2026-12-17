@@ -7,15 +7,18 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alicebob/miniredis/v2"
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
+	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/yama6a/gokit/v2/pgstoretest"
+	"github.com/yama6a/gokit/v3/pgstoretest"
 	"go.uber.org/zap"
 
 	"github.com/yama6a/cluster-sampleapp/api"
 	"github.com/yama6a/cluster-sampleapp/data"
+	"github.com/yama6a/cluster-sampleapp/internal/audit"
 	"github.com/yama6a/cluster-sampleapp/internal/handler"
 	"github.com/yama6a/cluster-sampleapp/internal/store"
 )
@@ -55,7 +58,7 @@ func TestListUsers(t *testing.T) {
 	defer func() { _ = resp.Body.Close() }()
 
 	require.Equal(t, http.StatusOK, resp.StatusCode)
-	require.Contains(t, resp.Header.Get("Content-Type"), "application/json")
+	require.Equal(t, "application/json", resp.Header.Get("Content-Type"))
 
 	var users []store.User
 	require.NoError(t, json.NewDecoder(resp.Body).Decode(&users))
@@ -69,4 +72,69 @@ func TestListUsers(t *testing.T) {
 		require.NoError(t, perr)
 		assert.False(t, u.CreatedAt.IsZero())
 	}
+}
+
+func get(t *testing.T, st *store.Store, au *audit.Store, path string) *httptest.ResponseRecorder {
+	t.Helper()
+
+	router := chi.NewRouter()
+	api.HandlerFromMux(handler.NewServer(st, au, zap.NewNop()), router)
+
+	req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, path, nil)
+	rec := httptest.NewRecorder()
+	router.ServeHTTP(rec, req)
+
+	return rec
+}
+
+func requireProblem500(t *testing.T, resp *httptest.ResponseRecorder, path string) {
+	t.Helper()
+
+	require.Equal(t, http.StatusInternalServerError, resp.Code)
+	require.Equal(t, "application/problem+json", resp.Header().Get("Content-Type"))
+
+	var body map[string]any
+	require.NoError(t, json.NewDecoder(resp.Body).Decode(&body))
+	assert.Equal(t, map[string]any{
+		"type":     "about:blank",
+		"title":    "Internal Server Error",
+		"status":   float64(http.StatusInternalServerError),
+		"detail":   nil,
+		"instance": path,
+		"code":     nil,
+	}, body)
+}
+
+func TestListUsersFailure(t *testing.T) {
+	t.Parallel()
+
+	db := pgstoretest.NewDB(t, pgMajor, data.FS)
+	require.NoError(t, db.Close())
+
+	requireProblem500(t, get(t, store.New(db), nil, "/users"), "/users")
+}
+
+func TestListAudit(t *testing.T) {
+	t.Parallel()
+
+	rdb := redis.NewClient(&redis.Options{Addr: miniredis.RunT(t).Addr()})
+	t.Cleanup(func() { _ = rdb.Close() })
+
+	resp := get(t, nil, audit.New(rdb), "/audit")
+
+	require.Equal(t, http.StatusOK, resp.Code)
+	require.Equal(t, "application/json", resp.Header().Get("Content-Type"))
+
+	var events map[string]any
+	require.NoError(t, json.NewDecoder(resp.Body).Decode(&events))
+	assert.Empty(t, events)
+}
+
+func TestListAuditFailure(t *testing.T) {
+	t.Parallel()
+
+	rdb := redis.NewClient(&redis.Options{Addr: miniredis.RunT(t).Addr()})
+	require.NoError(t, rdb.Close())
+
+	requireProblem500(t, get(t, nil, audit.New(rdb), "/audit"), "/audit")
 }
