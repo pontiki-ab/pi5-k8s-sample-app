@@ -89,8 +89,8 @@ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWD
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 github.com/theory/jsonpath v0.20.0 h1:aaCHmrs+cJ9EddTBWCbislOpFl/DUOiD4yUDKvfIFy8=
 github.com/theory/jsonpath v0.20.0/go.mod h1:Nit3A9Rdrcwjdpv7MamsDzAqwcbz1UjD8/QK0XC3DN4=
-github.com/yama6a/gokit/v2 v2.20.0 h1:jGCLJ7uuFhOMNIhBmuM58dXxiRQNVbR+zpzEgMjzf9o=
-github.com/yama6a/gokit/v2 v2.20.0/go.mod h1:zEoPru4CzLpxGHcyrmUREeiWlVChxful/uWVfS8FW8E=
+github.com/yama6a/gokit/v3 v3.0.0 h1:oIqsYnNVB6iJ+8XfZ//9oxZkyBf+7pqF3cEmleM6RT8=
+github.com/yama6a/gokit/v3 v3.0.0/go.mod h1:lIFb94Nkop9C6tTgdh8AZBMB/HUGqfxddec3A1TIAnU=
 github.com/yama6a/pgsandbox v0.4.11 h1:Kx5PsU/oq1oRCvQPHI2n9umCItFtx3LjANgXPwBEOgg=
 github.com/yama6a/pgsandbox v0.4.11/go.mod h1:Rp/rkNlipJyMKaCaHmQxN0naUd36VTkVGB4Wb21NYkA=
 github.com/yuin/gopher-lua v1.1.2 h1:yF/FjE3hD65tBbt0VXLE13HWS9h34fdzJmrWRXwobGA=

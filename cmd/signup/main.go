@@ -14,7 +14,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/yama6a/gokit/v2/zapx"
+	"github.com/yama6a/gokit/v3/zapx"
 	"go.uber.org/zap"
 
 	"github.com/yama6a/cluster-sampleapp/internal/config"

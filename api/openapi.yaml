@@ -23,6 +23,8 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/User"
+        default:
+          $ref: "#/components/responses/Problem"
   /audit:
     get:
       operationId: listAudit
@@ -40,9 +42,43 @@ paths:
                   type: array
                   items:
                     $ref: "#/components/schemas/AuditEvent"
+        default:
+          $ref: "#/components/responses/Problem"
 
 components:
+  responses:
+    Problem:
+      description: >-
+        Any failure. The service answers 500 when Postgres or Redis fails. The body never repeats the cause.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
   schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details.
+      required: [type, title, status, detail, instance, code]
+      properties:
+        type:
+          type: string
+          example: about:blank
+        title:
+          type: string
+          example: Internal Server Error
+        status:
+          type: integer
+          example: 500
+        detail:
+          type: string
+          nullable: true
+        instance:
+          type: string
+          nullable: true
+        code:
+          type: string
+          nullable: true
+          description: Null for a failure without a code. This service sets none.
     User:
       type: object
       required: [id, createdAt]
