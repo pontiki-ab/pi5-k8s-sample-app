@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/yama6a/gokit/v3/httpserver"
+	"github.com/pontiki-ab/gokit/v3/httpserver"
 	"go.uber.org/zap"
 
-	"github.com/yama6a/cluster-sampleapp/internal/audit"
-	"github.com/yama6a/cluster-sampleapp/internal/store"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/internal/audit"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/internal/store"
 )
 
 type Server struct {

@@ -12,7 +12,7 @@ One-time setup for the Renovate workflow. What Renovate does is in the [README](
    approve its own PR, so a required review blocks every auto-merge.
 
    ```bash
-   gh api -X PUT repos/yama6a/pi5-k8s-sample-app/branches/main/protection \
+   gh api -X PUT repos/pontiki-ab/pi5-k8s-sample-app/branches/main/protection \
      -H "Accept: application/vnd.github+json" --input - <<'JSON'
    {
      "required_status_checks": { "strict": false, "checks": [{"context": "go / go"}] },

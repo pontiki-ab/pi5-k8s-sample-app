@@ -1,6 +1,6 @@
 # pi5-k8s-sample-app
 
-A Go demo service for the [offgrid](https://github.com/yama6a/offgrid) platform. It uses Postgres, two Redis
+A Go demo service for the [offgrid](https://github.com/pontiki-ab/offgrid) platform. It uses Postgres, two Redis
 instances and all three RabbitMQ exchange types. offgrid runs one image as three workloads.
 
 ## Three binaries, one image
@@ -90,13 +90,13 @@ make run-signup  # run the signup service locally
 make run-auditor # run the auditor service locally
 ```
 
-`make lint-config` fetches the shared golangci config from [yama6a/gha](https://github.com/yama6a/gha) into
+`make lint-config` fetches the shared golangci config from [pontiki-ab/gha](https://github.com/pontiki-ab/gha) into
 `.build/`. A `.golangci.local.yaml` in the repo root, if present, is merged on top.
 
 ## Tests
 
 - `internal/handler` gets a migrated Postgres database from gokit `pgstoretest`, which clones it through
-  [pgsandbox](https://github.com/yama6a/pgsandbox). With `PGSANDBOX_DSN` set, it uses that server, as in
+  [pgsandbox](https://github.com/pontiki-ab/pgsandbox). With `PGSANDBOX_DSN` set, it uses that server, as in
   claudetainer. Without it, pgsandbox starts a `pgsandbox-<major>` container, which stays up between runs.
   Remove it with `docker rm -f pgsandbox-<major>`.
 - `internal/audit` and `internal/session` run an in-process Redis through

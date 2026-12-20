@@ -10,7 +10,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/yama6a/cluster-sampleapp/internal/messages"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/internal/messages"
 )
 
 const (
