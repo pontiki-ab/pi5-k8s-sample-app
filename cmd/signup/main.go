@@ -14,12 +14,12 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/yama6a/gokit/v3/zapx"
+	"github.com/pontiki-ab/gokit/v3/zapx"
 	"go.uber.org/zap"
 
-	"github.com/yama6a/cluster-sampleapp/internal/config"
-	"github.com/yama6a/cluster-sampleapp/internal/messages"
-	"github.com/yama6a/cluster-sampleapp/internal/mq"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/internal/config"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/internal/messages"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/internal/mq"
 )
 
 const publishInterval = 10 * time.Second

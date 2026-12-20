@@ -4,7 +4,7 @@
   // Every automerged bump cuts a release and deploys it. Add minimumReleaseAge to slow that down.
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
-    "github>yama6a/gha:default.json5",
-    "github>yama6a/gha:go.json5",
+    "github>pontiki-ab/gha:default.json5",
+    "github>pontiki-ab/gha:go.json5",
   ],
 }

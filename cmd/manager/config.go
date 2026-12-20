@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"os"
 
-	"github.com/yama6a/cluster-sampleapp/internal/config"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/internal/config"
 )
 
 type managerConfig struct {

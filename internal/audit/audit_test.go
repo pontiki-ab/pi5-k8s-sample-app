@@ -10,8 +10,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/yama6a/cluster-sampleapp/internal/audit"
-	"github.com/yama6a/cluster-sampleapp/internal/messages"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/internal/audit"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/internal/messages"
 )
 
 // newStore also returns the raw client, for assertions the Store does not expose, such as TTLs.

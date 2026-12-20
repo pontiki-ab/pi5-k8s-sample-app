@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap/zapcore"
 
-	"github.com/yama6a/cluster-sampleapp/internal/config"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/internal/config"
 )
 
 func parse(t *testing.T, env map[string]string, args ...string) (config.Common, error) {

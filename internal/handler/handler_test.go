@@ -10,17 +10,17 @@ import (
 	"github.com/alicebob/miniredis/v2"
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
+	"github.com/pontiki-ab/gokit/v3/pgstoretest"
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/yama6a/gokit/v3/pgstoretest"
 	"go.uber.org/zap"
 
-	"github.com/yama6a/cluster-sampleapp/api"
-	"github.com/yama6a/cluster-sampleapp/data"
-	"github.com/yama6a/cluster-sampleapp/internal/audit"
-	"github.com/yama6a/cluster-sampleapp/internal/handler"
-	"github.com/yama6a/cluster-sampleapp/internal/store"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/api"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/data"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/internal/audit"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/internal/handler"
+	"github.com/pontiki-ab/pi5-k8s-sample-app/internal/store"
 )
 
 // Follows the Docker Hub postgres image, so it may run one major ahead of the
