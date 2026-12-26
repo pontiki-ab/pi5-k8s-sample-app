@@ -8,7 +8,7 @@ require (
 	github.com/alicebob/miniredis/v2 v2.41.0
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/google/uuid v1.6.0
-	github.com/pontiki-ab/gokit/v3 v3.2.3
+	github.com/pontiki-ab/gokit/v3 v3.2.4
 	github.com/prometheus/client_golang v1.25.0
 	github.com/rabbitmq/amqp091-go v1.17.0
 	github.com/redis/go-redis/v9 v9.24.1
@@ -35,7 +35,7 @@ require (
 	github.com/oasdiff/yaml v0.1.3 // indirect
 	github.com/oasdiff/yaml3 v0.0.16 // indirect
 	github.com/pandatix/go-abnf v0.6.0 // indirect
-	github.com/pontiki-ab/pgsandbox v0.5.0 // indirect
+	github.com/pontiki-ab/pgsandbox v0.5.1 // indirect
 	github.com/prometheus/client_model v0.6.3 // indirect
 	github.com/prometheus/common v0.75.0 // indirect
 	github.com/prometheus/procfs v0.23.0 // indirect
