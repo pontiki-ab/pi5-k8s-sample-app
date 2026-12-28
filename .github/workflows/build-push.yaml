@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   build:
-    uses: pontiki-ab/gha/.github/workflows/docker-build-release.yaml@360f8fbe04454d21779953298149d9864905bc27 # v2.1.0
+    uses: pontiki-ab/gha/.github/workflows/docker-build-release.yaml@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
     with:
       dockerfile: .build/Dockerfile # the Dockerfile isn't at the repo root
       runner: ubuntu-26.04-arm # go-ci saves its caches on this runner arch
@@ -28,7 +28,7 @@ jobs:
   # The GitOps repos pin an exact tag. One PR per repo bumps all three charts that run this image.
   deploy-private:
     needs: build
-    uses: pontiki-ab/gha/.github/workflows/deploy-gitops.yaml@360f8fbe04454d21779953298149d9864905bc27 # v2.1.0
+    uses: pontiki-ab/gha/.github/workflows/deploy-gitops.yaml@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
     permissions: {} # DEPLOY_TOKEN carries the rights
     with:
       tag: ${{ needs.build.outputs.version }}
@@ -41,7 +41,7 @@ jobs:
 
   deploy-public:
     needs: build
-    uses: pontiki-ab/gha/.github/workflows/deploy-gitops.yaml@360f8fbe04454d21779953298149d9864905bc27 # v2.1.0
+    uses: pontiki-ab/gha/.github/workflows/deploy-gitops.yaml@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
     permissions: {}
     with:
       tag: ${{ needs.build.outputs.version }}
