@@ -8,7 +8,7 @@ require (
 	github.com/alicebob/miniredis/v2 v2.41.0
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/google/uuid v1.6.0
-	github.com/pontiki-ab/gokit/v3 v3.2.7
+	github.com/pontiki-ab/gokit/v3 v3.2.8
 	github.com/prometheus/client_golang v1.25.0
 	github.com/rabbitmq/amqp091-go v1.17.0
 	github.com/redis/go-redis/v9 v9.24.1
