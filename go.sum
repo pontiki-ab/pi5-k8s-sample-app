@@ -62,8 +62,8 @@ github.com/oasdiff/yaml3 v0.0.16/go.mod h1:csto2xfDjYccdUn/yw/bPjj/cYTdp6HtFA0J4
 github.com/pandatix/go-abnf v0.6.0 h1:Gg27skT9vWVrBpVdUjIt23tGAG8hBAn0K5fQGGGzs6g=
 github.com/pandatix/go-abnf v0.6.0/go.mod h1:AE0KD3/VNoCjGzc1gqetRKshbI4SYErXQ/8kPenR5mc=
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
-github.com/pontiki-ab/gokit/v3 v3.2.9 h1:Ei2FwbD65EYORNMD5bxdIWiNMs9X2Pb0CwCZ8LP++f0=
-github.com/pontiki-ab/gokit/v3 v3.2.9/go.mod h1:ibhJ2TUICx7UwS0zn+gNdEqwYPql4e02bhom0wJlZik=
+github.com/pontiki-ab/gokit/v3 v3.2.10 h1:3BdYntyjpal1iwnRgl+Is7rmBZG2H6OO6QyxFm/JZME=
+github.com/pontiki-ab/gokit/v3 v3.2.10/go.mod h1:ibhJ2TUICx7UwS0zn+gNdEqwYPql4e02bhom0wJlZik=
 github.com/pontiki-ab/pgsandbox v0.5.3 h1:umuYtzkYPZM0XHdDczzbVC9Sm/QxiU/YVq97LIP+G88=
 github.com/pontiki-ab/pgsandbox v0.5.3/go.mod h1:Rn/1nFUiGZv3yJ4uU8KZ6wS+D89dBfA3bdWBtqMojzM=
 github.com/poy/onpar v1.1.2 h1:QaNrNiZx0+Nar5dLgTVp5mXkyoVFIbepjyEoGSnhbAY=
